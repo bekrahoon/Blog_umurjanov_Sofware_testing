@@ -1,0 +1,293 @@
+{
+  "generated": "30.11.2026 13:15",
+  "tests": [
+    {
+      "id": 1,
+      "file": "test_detail.py",
+      "name": "test_detail_returns_200",
+      "type": "Позитивный",
+      "description": "GET /wheels/1 возвращает 200 и диск с id=1.",
+      "outcome": "PASSED",
+      "duration": 0.0031
+    },
+    {
+      "id": 2,
+      "file": "test_detail.py",
+      "name": "test_detail_correct_data",
+      "type": "Позитивный",
+      "description": "DETAIL возвращает корректные данные диска (BBS CH-R R19 5x112).",
+      "outcome": "PASSED",
+      "duration": 0.0017
+    },
+    {
+      "id": 3,
+      "file": "test_detail.py",
+      "name": "test_detail_matches_list_item",
+      "type": "Позитивный",
+      "description": "Объект из DETAIL совпадает с тем же объектом из LIST.",
+      "outcome": "PASSED",
+      "duration": 0.0069
+    },
+    {
+      "id": 4,
+      "file": "test_detail.py",
+      "name": "test_detail_content_type_json",
+      "type": "Позитивный",
+      "description": "Ответ DETAIL имеет Content-Type application/json.",
+      "outcome": "PASSED",
+      "duration": 0.0017
+    },
+    {
+      "id": 5,
+      "file": "test_detail.py",
+      "name": "test_detail_not_found_404",
+      "type": "Негативный",
+      "description": "Несуществующий id=999 → 404 Not Found с понятным сообщением.",
+      "outcome": "PASSED",
+      "duration": 0.0019
+    },
+    {
+      "id": 6,
+      "file": "test_detail.py",
+      "name": "test_detail_id_not_int",
+      "type": "Негативный",
+      "description": "id=abc (не число) → 422.",
+      "outcome": "PASSED",
+      "duration": 0.0016
+    },
+    {
+      "id": 7,
+      "file": "test_detail.py",
+      "name": "test_detail_id_not_positive[0]",
+      "type": "Негативный",
+      "description": "id <= 0 → 422 (валидация Path gt=0).",
+      "outcome": "PASSED",
+      "duration": 0.001
+    },
+    {
+      "id": 8,
+      "file": "test_detail.py",
+      "name": "test_detail_id_not_positive[-5]",
+      "type": "Негативный",
+      "description": "id <= 0 → 422 (валидация Path gt=0).",
+      "outcome": "PASSED",
+      "duration": 0.001
+    },
+    {
+      "id": 9,
+      "file": "test_detail.py",
+      "name": "test_detail_method_not_allowed",
+      "type": "Негативный",
+      "description": "DELETE /wheels/1 (метод не поддерживается) → 405.",
+      "outcome": "PASSED",
+      "duration": 0.0009
+    },
+    {
+      "id": 10,
+      "file": "test_errors.py",
+      "name": "test_stock_success",
+      "type": "Позитивный",
+      "description": "Поставщик доступен → 200 и остаток на складе.",
+      "outcome": "PASSED",
+      "duration": 0.0022
+    },
+    {
+      "id": 11,
+      "file": "test_errors.py",
+      "name": "test_unknown_route_404",
+      "type": "Негативный",
+      "description": "Несуществующий маршрут /unknown → 404 в едином формате ошибки.",
+      "outcome": "PASSED",
+      "duration": 0.0009
+    },
+    {
+      "id": 12,
+      "file": "test_errors.py",
+      "name": "test_stock_wheel_not_found_404",
+      "type": "Негативный",
+      "description": "Остаток для несуществующего диска → 404 (поставщик не вызывается).",
+      "outcome": "PASSED",
+      "duration": 0.0017
+    },
+    {
+      "id": 13,
+      "file": "test_errors.py",
+      "name": "test_supplier_connection_error_502",
+      "type": "Негативный",
+      "description": "Поставщик недоступен (ConnectError) → 502 Bad Gateway.",
+      "outcome": "PASSED",
+      "duration": 0.0017
+    },
+    {
+      "id": 14,
+      "file": "test_errors.py",
+      "name": "test_supplier_bad_status_502",
+      "type": "Негативный",
+      "description": "Поставщик вернул 503 → наш API отвечает 502 Bad Gateway.",
+      "outcome": "PASSED",
+      "duration": 0.0016
+    },
+    {
+      "id": 15,
+      "file": "test_errors.py",
+      "name": "test_supplier_timeout_504",
+      "type": "Негативный",
+      "description": "Поставщик не ответил вовремя (Timeout) → 504 Gateway Timeout.",
+      "outcome": "PASSED",
+      "duration": 0.0022
+    },
+    {
+      "id": 16,
+      "file": "test_errors.py",
+      "name": "test_unexpected_error_500",
+      "type": "Негативный",
+      "description": "Непредвиденное исключение в коде → 500, без утечки трейсбека.",
+      "outcome": "PASSED",
+      "duration": 0.0017
+    },
+    {
+      "id": 17,
+      "file": "test_list.py",
+      "name": "test_list_returns_200_and_list",
+      "type": "Позитивный",
+      "description": "GET /wheels возвращает 200 и список всех дисков.",
+      "outcome": "PASSED",
+      "duration": 0.0016
+    },
+    {
+      "id": 18,
+      "file": "test_list.py",
+      "name": "test_list_item_has_all_fields",
+      "type": "Позитивный",
+      "description": "Каждый элемент списка содержит все поля модели Wheel.",
+      "outcome": "PASSED",
+      "duration": 0.0016
+    },
+    {
+      "id": 19,
+      "file": "test_list.py",
+      "name": "test_list_filter_by_diameter",
+      "type": "Позитивный",
+      "description": "Фильтр diameter=18 возвращает только диски R18.",
+      "outcome": "PASSED",
+      "duration": 0.0018
+    },
+    {
+      "id": 20,
+      "file": "test_list.py",
+      "name": "test_list_filter_by_bolt_pattern",
+      "type": "Позитивный",
+      "description": "Фильтр bolt_pattern=5x112 возвращает только диски с PCD 5x112.",
+      "outcome": "PASSED",
+      "duration": 0.0019
+    },
+    {
+      "id": 21,
+      "file": "test_list.py",
+      "name": "test_list_filter_in_stock",
+      "type": "Позитивный",
+      "description": "Фильтр in_stock=true возвращает только диски в наличии.",
+      "outcome": "PASSED",
+      "duration": 0.0017
+    },
+    {
+      "id": 22,
+      "file": "test_list.py",
+      "name": "test_list_filter_price_range",
+      "type": "Позитивный",
+      "description": "Фильтр по цене min_price/max_price работает корректно.",
+      "outcome": "PASSED",
+      "duration": 0.0019
+    },
+    {
+      "id": 23,
+      "file": "test_list.py",
+      "name": "test_list_pagination",
+      "type": "Позитивный",
+      "description": "Пагинация limit/offset возвращает нужный срез.",
+      "outcome": "PASSED",
+      "duration": 0.0016
+    },
+    {
+      "id": 24,
+      "file": "test_list.py",
+      "name": "test_list_empty_result",
+      "type": "Позитивный",
+      "description": "Фильтр без совпадений возвращает 200 и пустой список (не ошибку).",
+      "outcome": "PASSED",
+      "duration": 0.0015
+    },
+    {
+      "id": 25,
+      "file": "test_list.py",
+      "name": "test_list_diameter_not_int",
+      "type": "Негативный",
+      "description": "diameter=abc → 422 Validation Error.",
+      "outcome": "PASSED",
+      "duration": 0.001
+    },
+    {
+      "id": 26,
+      "file": "test_list.py",
+      "name": "test_list_diameter_out_of_range[12]",
+      "type": "Негативный",
+      "description": "diameter вне диапазона 13–24 → 422.",
+      "outcome": "PASSED",
+      "duration": 0.0011
+    },
+    {
+      "id": 27,
+      "file": "test_list.py",
+      "name": "test_list_diameter_out_of_range[25]",
+      "type": "Негативный",
+      "description": "diameter вне диапазона 13–24 → 422.",
+      "outcome": "PASSED",
+      "duration": 0.0016
+    },
+    {
+      "id": 28,
+      "file": "test_list.py",
+      "name": "test_list_invalid_bolt_pattern",
+      "type": "Негативный",
+      "description": "Неверный формат PCD (5-112) → 422.",
+      "outcome": "PASSED",
+      "duration": 0.0013
+    },
+    {
+      "id": 29,
+      "file": "test_list.py",
+      "name": "test_list_invalid_pagination[params0]",
+      "type": "Негативный",
+      "description": "Недопустимые limit/offset → 422.",
+      "outcome": "PASSED",
+      "duration": 0.001
+    },
+    {
+      "id": 30,
+      "file": "test_list.py",
+      "name": "test_list_invalid_pagination[params1]",
+      "type": "Негативный",
+      "description": "Недопустимые limit/offset → 422.",
+      "outcome": "PASSED",
+      "duration": 0.0011
+    },
+    {
+      "id": 31,
+      "file": "test_list.py",
+      "name": "test_list_invalid_pagination[params2]",
+      "type": "Негативный",
+      "description": "Недопустимые limit/offset → 422.",
+      "outcome": "PASSED",
+      "duration": 0.0011
+    },
+    {
+      "id": 32,
+      "file": "test_list.py",
+      "name": "test_list_min_price_greater_than_max",
+      "type": "Негативный",
+      "description": "min_price > max_price → 400 Bad Request.",
+      "outcome": "PASSED",
+      "duration": 0.0019
+    }
+  ]
+}
